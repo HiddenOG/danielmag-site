@@ -1,0 +1,54 @@
+/* Blog: blog.html (list) and blog-*.html (articles). Cards come from home.css; the list page's hero and closing band from products.css */
+.phero.bhero{min-height:min(820px,calc(100vh - 80px));padding:50px 0 80px}
+.bhero .phero-in{grid-template-columns:minmax(0,1fr) 370px;gap:45px;padding-top:0}
+.bhero h1{margin-top:32px;max-width:8.1em}
+.bhero .k{font-size:24px;font-weight:600;line-height:1.2;letter-spacing:-.05em}
+.bside .im{position:relative;height:230px;overflow:hidden}
+.bside p{margin-top:22px;font-size:26px;font-weight:500;line-height:1.4;letter-spacing:-.04em;text-shadow:0 1px 8px rgba(0,0,0,.5)}
+
+/* Featured article */
+.bfeat{background:#e5e5e5;padding:150px var(--pad)}
+.bf{display:grid;grid-template-columns:707fr 721fr}
+.bf .im{position:relative;min-height:580px;overflow:hidden;background:var(--dark)}
+.bf .im .cols i{background:#e5e5e5}
+.bf .im .ph{transition:transform .9s var(--out)}
+.bf:hover .im .ph{transform:scale(1.06)}
+.bf-b{max-width:700px;padding:20px 40px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+.bf .tag{border:1px solid var(--accent);color:var(--ink);font-size:16px;font-weight:500;line-height:22px;padding:10px}
+.bf h2{font-size:48px;margin:20px 0;max-width:560px}
+.bf p{max-width:560px}
+.bf .bt{align-self:stretch;margin-top:35px;padding-top:20px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:16px}
+
+.blist{padding:150px 0 200px}
+.blist .ggrid{margin-top:0}
+
+/* Article */
+.ahero{padding:150px 0 0}
+.anar,.abody{width:min(1180px,100% - var(--pad)*2);margin:0 auto}
+.ameta{display:flex;align-items:center;gap:20px;font-size:16px;font-weight:600}
+.ameta .tag{border:1px solid var(--accent);color:var(--ink);line-height:22px;padding:10px}
+.ahero h1{font-size:clamp(38px,6.3vw,96px);line-height:1;margin-top:20px}
+.aimg{position:relative;margin:70px var(--pad) 0;aspect-ratio:1413/682;overflow:hidden;background:var(--dark)}
+.abody{padding:58px 0 170px;font-weight:500}
+.abody h2{font-size:clamp(30px,3.15vw,48px);line-height:1;margin:58px 0 20px}
+.abody p{margin:0 0 20px}
+.abody ul{margin:0 0 20px;padding-left:22px}
+.abody li{margin-bottom:10px}
+.abody li::marker{color:var(--accent)}
+.abody b{color:var(--ink);font-weight:600}
+.abody .ex{background:#fff;border-left:4px solid var(--accent);padding:22px 26px;margin:30px 0;color:var(--ink);font-weight:600}
+.abody figure{position:relative;margin:40px 0 0;aspect-ratio:1180/700;overflow:hidden;background:var(--dark)}
+.abody .btn{margin-top:24px}
+
+.arel{border-top:1px solid var(--line);padding:150px 0}
+.arel>h2{font-size:clamp(38px,6.3vw,96px);margin:0 var(--pad)}
+.arel .ggrid{margin-top:60px}
+
+@media(max-width:991px){
+  .blist{padding:72px 0}
+  .bhero .phero-in{grid-template-columns:1fr}.bside p{font-size:20px}
+  .bf{grid-template-columns:1fr;border:1px solid var(--line)}.bf .im{min-height:0;height:320px}.bf-b{max-width:none}
+  .ahero{padding-top:90px}.aimg{margin-top:44px;aspect-ratio:4/3}
+  .abody{padding:40px 0 90px}.abody h2{margin-top:44px}.abody figure{aspect-ratio:4/3}
+  .arel{padding:90px 0}.arel .ggrid{margin-top:40px}
+}

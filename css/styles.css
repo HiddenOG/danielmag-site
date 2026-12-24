@@ -1,0 +1,108 @@
+/* Daniel Mag Obontuaren Ltd — site styles.
+   Brand colours live in :root. Charcoal sections, DMO logo blue accent. For navy sections set --dark to #141b36. */
+:root{
+  --dark:#262628;            /* dark sections */
+  --accent:#202f68;          /* DMO logo blue */
+  --accent-l:#7088ee;        /* lighter tint, for small details on dark sections */
+  --mark:var(--accent);      /* switches to the tint inside dark sections */
+  --light:#ebebeb;
+  --white:#fff;
+  --ink:#000;
+  --body:#4b4b4b;
+  --line:rgba(0,0,0,.12);
+  --line-d:rgba(255,255,255,.14);
+  --h1:clamp(46px,8.38vw,128px);
+  --h2:clamp(36px,4.19vw,64px);
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --pad:clamp(20px,3.27vw,50px);
+  --ease:cubic-bezier(.65,0,.35,1);
+  --out:cubic-bezier(.16,1,.3,1);
+}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:0}
+body{margin:0;background:var(--light);color:var(--body);font:400 clamp(17px,1.31vw,20px)/1.4 var(--font);letter-spacing:-.03em;overflow-x:clip;-webkit-font-smoothing:antialiased}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+h1,h2,h3,h4,p{margin:0}
+h1,h2,h3{font-weight:600;color:var(--ink);letter-spacing:-.05em}
+h2{font-size:var(--h2);line-height:1}
+.dark,.nav,.hero,.rfq-r{--mark:var(--accent-l)}
+.dark{background:var(--dark);color:rgba(255,255,255,.82)}
+.dark h1,.dark h2,.dark h3{color:#fff}
+.wrap{padding:0 var(--pad)}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+:focus-visible{outline:2px solid var(--mark);outline-offset:3px}
+
+/* ---------- Header ---------- */
+.nav{position:relative;z-index:100;display:flex;align-items:stretch;height:80px;background:var(--dark);color:#fff;border-bottom:1px solid var(--line-d)}
+.brand{display:flex;align-items:center;gap:12px;padding:0 29px;border-right:1px solid var(--line-d)}
+.brand img{height:46px;width:auto}
+.brand b{display:block;font:italic 700 27px/1 "Chakra Petch",var(--font);letter-spacing:-.01em;color:#fff;white-space:nowrap}
+.brand b i{color:#4f74ea}
+.brand small{display:block;font:500 11px var(--font);opacity:.6;letter-spacing:.02em}
+.nav>nav{display:flex}
+.menu{display:flex;height:100%;margin:0;padding:0;list-style:none}
+.menu a{display:flex;align-items:center;height:100%;padding:0 clamp(18px,1.9vw,30px);border-right:1px solid var(--line-d);font-size:18px;font-weight:600;transition:background .3s}
+.menu a:hover{background:rgba(255,255,255,.06)}
+.menu a[aria-current]{box-shadow:inset 0 -3px var(--mark)}
+.nav .quote{margin-left:auto}
+.burger{display:none;margin-left:auto;background:none;border:0;color:#fff;padding:0 var(--pad);font:500 16px var(--font);cursor:pointer}
+@media(max-width:1240px){
+  .menu{display:none;position:absolute;top:80px;left:0;right:0;flex-direction:column;background:var(--dark);border-bottom:1px solid var(--line-d)}
+  .menu.open{display:flex}.menu a{height:60px;border-right:0;border-top:1px solid var(--line-d)}
+  .nav .quote{display:none}.burger{display:block}
+}
+
+/* ---------- Buttons: fill wipes in from the left, label rolls up, arrow slides through ---------- */
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:space-between;gap:36px;height:60px;padding:0 32px;font:600 18px var(--font);letter-spacing:-.03em;overflow:hidden;border:0;cursor:pointer;isolation:isolate;transition:color .45s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;transform:scaleX(0);transform-origin:left;transition:transform .55s var(--ease)}
+.btn:hover::before{transform:scaleX(1)}
+.btn .lb{display:block;flex:none;white-space:nowrap;height:1.4em;overflow:hidden;line-height:1.4}
+.btn .lb span{display:block;transition:transform .5s var(--ease)}
+.btn:hover .lb span{transform:translateY(-100%)}
+.btn .ar{display:block;width:18px;height:18px;overflow:hidden;position:relative}
+.btn .ar svg{position:absolute;inset:0;width:18px;height:18px;transition:transform .5s var(--ease)}
+.btn .ar svg+svg{transform:translateX(-24px)}
+.btn:hover .ar svg{transform:translateX(24px)}
+.btn:hover .ar svg+svg{transform:translateX(0)}
+.b-accent{background:var(--accent);color:#fff}.b-accent::before{background:#fff}.b-accent:hover{color:var(--ink)}
+.b-white{background:#fff;color:var(--ink)}.b-white::before{background:var(--accent)}.b-white:hover{color:#fff}
+.b-dark{background:var(--dark);color:#fff}.b-dark::before{background:var(--accent)}
+.nav .btn{height:80px;min-width:250px;padding:0 32px}
+
+/* ---------- Subtitle (accent block grows, label slides in) ---------- */
+.sub{display:flex;align-items:center;gap:32px;font-size:24px;line-height:1.2;letter-spacing:-.05em;font-weight:600;color:var(--ink);overflow:hidden}
+.dark .sub{color:#fff}
+.sub i{display:block;width:40px;height:24px;background:var(--mark);transform:scaleX(0);transform-origin:left;transition:transform .45s var(--out)}
+.sub span{display:block;transform:translateX(-130%);transition:transform .7s var(--out) .25s}
+.sub.in i{transform:none}.sub.in span{transform:none}
+
+/* ---------- Heading line reveal: an accent bar sweeps across each line, text appears behind it ---------- */
+.rv .ln{display:block;position:relative;overflow:hidden;width:fit-content;max-width:100%;padding:0 .06em .24em 0;margin-bottom:-.24em}
+.rv .ln>span{display:block;clip-path:inset(0 100% -.24em 0);transition:clip-path .9s var(--ease) calc(var(--i)*.12s + .12s)}
+.rv .ln::after{content:"";position:absolute;top:0;bottom:0;left:0;width:22%;background:var(--mark);transform:translateX(-110%);transition:transform 1.05s var(--ease) calc(var(--i)*.12s)}
+.rv.in .ln>span{clip-path:inset(0 -.06em -.24em 0)}
+.rv.in .ln::after{transform:translateX(560%)}
+
+/* ---------- Generic fade-up ---------- */
+[data-up]{opacity:0;transform:translateY(40px);transition:opacity .8s ease var(--d,0s),transform 1s var(--out) var(--d,0s)}
+[data-up].in{opacity:1;transform:none}
+
+/* ---------- Image reveal: four columns drop away one after another ---------- */
+.cols{position:absolute;inset:0;z-index:5;display:flex;pointer-events:none}
+.cols i{flex:1;margin-right:-1px;background:var(--light);transition:transform .9s var(--ease) calc(var(--i)*.1s)}
+.in>.cols i{transform:translateY(102%)}
+
+/* ---------- Section head ---------- */
+.shead{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding-right:var(--pad)}
+.shead h2{font-size:var(--h1);max-width:8.1em;margin:50px 0 0 var(--pad)}
+.shead p{width:370px;max-width:100%;padding-bottom:10px}
+.dark .shead p{color:#fff;font-weight:500}
+@media(max-width:991px){.shead{grid-template-columns:minmax(0,1fr)}.shead h2{margin-top:32px}.shead p{width:auto;margin-left:var(--pad)}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-up],.sub i,.sub span,.rv .ln>span{opacity:1!important;transform:none!important;clip-path:none!important}
+  .rv .ln::after,.cols{display:none}
+  .ticks i{transform:none!important}
+}
