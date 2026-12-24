@@ -94,20 +94,28 @@
   matchMedia("(min-width:1241px)").addEventListener("change", e => { if (e.matches) setMenu(false); });
 
   /* ---------- Heading line reveal: split headings into lines ---------- */
+  const esc = t => t.replace(/&/g, "&amp;").replace(/</g, "&lt;");
   const splitLines = el => {
     const text = el.dataset.text || el.textContent.trim();
-    el.dataset.text = text;
-    el.setAttribute("aria-label", text);
-    el.innerHTML = text.split(/\s+/).map(w => `<span class="wd">${w}</span>`).join(" ");
-    el.style.paddingRight = ".08em"; // same allowance as .ln, so a full line does not wrap again
+    // Measured on a hidden copy, so a heading that is already playing is left alone unless its line breaks change
+    const copy = el.cloneNode(false);
+    copy.removeAttribute("id");
+    copy.style.cssText = `position:absolute;visibility:hidden;margin:0;width:${el.offsetWidth}px;max-width:none;padding-right:.08em`; // same allowance as .ln, so a full line does not wrap again
+    if (el.style.display) copy.style.display = el.style.display;
+    copy.innerHTML = text.split(/\s+/).map(w => `<span class="wd">${esc(w)}</span>`).join(" ");
+    el.after(copy);
     const lines = [];
     let top = null;
-    el.querySelectorAll(".wd").forEach(w => {
+    copy.querySelectorAll(".wd").forEach(w => {
       if (w.offsetTop !== top) { lines.push([]); top = w.offsetTop; }
       lines[lines.length - 1].push(w.textContent);
     });
-    el.style.paddingRight = "";
-    el.innerHTML = lines.map((l, i) => `<span class="ln" style="--i:${i}" aria-hidden="true"><span>${l.join(" ")}</span></span>`).join("");
+    copy.remove();
+    const key = lines.map(l => l.join(" ")).join("\n");
+    if (el.dataset.lines === key) return;
+    el.dataset.text = text; el.dataset.lines = key;
+    el.setAttribute("aria-label", text);
+    el.innerHTML = lines.map((l, i) => `<span class="ln" style="--i:${i}" aria-hidden="true"><span>${esc(l.join(" "))}</span></span>`).join("");
   };
   const targets = () => $$(".rv").flatMap(h => h.id === "hero-h" ? [...h.querySelectorAll(".tx")] : [h]);
   const splitAll = () => targets().forEach(t => {
@@ -117,6 +125,7 @@
   splitAll();
   // Lines depend on the web font, so split again once it has loaded
   document.fonts?.ready.then(splitAll);
+  document.fonts?.addEventListener?.("loadingdone", splitAll);
   let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(splitAll, 200); });
 
   /* ---------- Reveal on enter ---------- */
@@ -126,8 +135,11 @@
   else {
     const io = new IntersectionObserver(es => es.forEach(e => {
       if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
-    }), { threshold: .15, rootMargin: "0px 0px -8% 0px" });
-    rev.forEach(e => io.observe(e));
+    }), { rootMargin: "0px 0px -6% 0px" });
+    // The top section plays as soon as the page opens; everything else plays when it is scrolled into view.
+    const first = $("main section, main .ahero"), top = rev.filter(e => first?.contains(e));
+    requestAnimationFrame(() => requestAnimationFrame(() => top.forEach(e => e.classList.add("in"))));
+    rev.filter(e => !top.includes(e)).forEach(e => io.observe(e));
   }
 
   /* ---------- Count-up numbers: <span data-count="15">15</span> ---------- */
@@ -145,8 +157,8 @@
     };
     // Waits for the image reveal to clear the number before counting
     const cio = new IntersectionObserver(es => es.forEach(e => {
-      if (e.isIntersecting) { cio.unobserve(e.target); setTimeout(countUp, 700, e.target); }
-    }), { threshold: 1 });
+      if (e.isIntersecting) { cio.unobserve(e.target); setTimeout(countUp, 500, e.target); }
+    }), { threshold: .4 });
     $$("[data-count]").forEach(el => { el.textContent = "0"; cio.observe(el); });
   }
 
@@ -215,6 +227,7 @@
 
   /* ---------- Hero slider ---------- */
   const slides = $$(".slide"), heads = $$("#hero-h .tx"), heroH = $("#hero-h");
+  const SLIDE = 5000; // time per slide, in milliseconds
   let cur = 0, timer;
   const go = n => {
     cur = (n + slides.length) % slides.length;
@@ -223,11 +236,16 @@
     $("#hero-copy").textContent = slides[cur].dataset.copy;
     $("#h-n").textContent = String(cur + 1).padStart(2, "0");
     if (!reduce) { heroH.classList.remove("in"); void heroH.offsetWidth; heroH.classList.add("in"); }
-    clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), 7000);
+    clearInterval(timer); if (!reduce) timer = setInterval(() => go(cur + 1), SLIDE);
   };
   $("#h-prev")?.addEventListener("click", () => go(cur - 1));
   $("#h-next")?.addEventListener("click", () => go(cur + 1));
-  if (!reduce && slides.length) timer = setInterval(() => go(cur + 1), 7000);
+  if (!reduce && slides.length) {
+    timer = setInterval(() => go(cur + 1), SLIDE);
+    // Start the slow zoom on the first photo straight away, like the slides after it
+    const bg = slides[0].querySelector(".bg");
+    bg.style.cssText = "transition:none;transform:scale(1.12)"; void bg.offsetWidth; bg.style.cssText = "";
+  }
 
   /* ---------- Client logos: moving row ---------- */
   const logos = $("#logos");
@@ -354,6 +372,7 @@
     }
   });
   sizeProd(); frame();
+  document.fonts?.addEventListener?.("loadingdone", () => { sizeProd(); onScroll(); });
 
   /* ---------- RFQ form: opens the visitor's email app with the request ready ----------
      Swap for Formspree / Netlify Forms / your own API when hosted. */
