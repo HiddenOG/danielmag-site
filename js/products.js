@@ -68,7 +68,7 @@
   $("#cat").innerHTML = CATALOGUE.map((c, i) => `
     <section class="cat" id="${c.id}">
       <div class="cat-l"><div class="cat-s">
-        <div class="cat-img" data-img><img class="ph" loading="${i ? "lazy" : "eager"}" decoding="async" src="img/${c.img}.jpg" alt="${esc(c.t)}"></div>
+        <div class="cat-img" data-img><img class="ph" loading="${i ? "lazy" : "eager"}" decoding="async" src="img/${c.img}.webp" alt="${esc(c.t)}"></div>
         <div class="sub"><i></i><span>${String(i + 1).padStart(2, "0")}.</span></div>
         <h2>${esc(c.t)}</h2><p>${c.d}</p>
         ${c.std.length ? `<div class="tags">${c.std.map(s => `<span>${s}</span>`).join("")}</div>` : ""}

@@ -22,7 +22,7 @@
   const rail = $("#rail");
   if (rail) rail.innerHTML = SERVICES.map(([t, d, img, href, ic]) => `
     <a class="pc" href="${href}">
-      <div class="bg"><img class="ph" loading="lazy" decoding="async" src="img/${img}.jpg" alt="" onerror="this.remove()"></div>
+      <div class="bg"><img class="ph" loading="lazy" decoding="async" src="img/${img}.webp" srcset="img/${img}-m.webp 1080w, img/${img}.webp 1540w" sizes="(max-width:767px) 360px, 800px" alt="" onerror="this.remove()"></div>
       <div><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${ic}"/></svg></span><h3>${t}</h3></div>
       <div class="ft"><span class="tx">${d}</span><span class="lbl">View Service</span><span class="go">${arrow}</span></div>
     </a>`).join("");
@@ -32,7 +32,7 @@
   if (sgrid) {
     sgrid.innerHTML = SERVICES.map(([t, d, img, href, ic], i) => `
     <a class="sc${i === 1 ? " on" : ""}" href="${href}">
-      <div class="bg"><img class="ph" loading="lazy" decoding="async" src="img/${img}.jpg" alt=""><div class="strips">${[0, 1, 2, 3].map(n => `<i style="--i:${n}"></i>`).join("")}</div></div>
+      <div class="bg"><img class="ph" loading="lazy" decoding="async" src="img/${img}.webp" srcset="img/${img}-m.webp 1080w, img/${img}.webp 1540w" sizes="(max-width:767px) 360px, 800px" alt=""><div class="strips">${[0, 1, 2, 3].map(n => `<i style="--i:${n}"></i>`).join("")}</div></div>
       <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="${ic}"/></svg></span>
       <h3>${t}</h3><p class="tx">${d}</p>
       <div class="ft"><span class="lbl">View Service</span><span class="go">${arrow}</span></div>
@@ -50,7 +50,9 @@
   const ben = $("#ben");
   if (ben) {
     const bar = ben.querySelector(".ben-t"), tabs = [...bar.children], base = ben.querySelector("img.ph");
-    tabs.slice(1).forEach(t => { new Image().src = t.dataset.ph; });
+    // Fetch the other tab photos only when the section is getting close
+    const pre = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { pre.disconnect(); tabs.slice(1).forEach(t => { new Image().src = t.dataset.ph; }); } }, { rootMargin: "1200px" });
+    pre.observe(ben);
     let at = 0, clear = 0;
     const show = n => {
       if (n === at) return;
